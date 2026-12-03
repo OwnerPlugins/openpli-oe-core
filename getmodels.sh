@@ -4,7 +4,7 @@
 ## Modified to support batch building of 131 models
 # # ./build_all_models.sh compare
 # ===== CONFIG =====
-BUILD_VERSION="07"  # <-- SET BUILD VERSION HERE
+BUILD_VERSION="08"  # <-- SET BUILD VERSION HERE
 BUILD_NAME="corvoboys"
 
 # Se l'argomento è "compare", esegue solo il confronto modelli ed esce

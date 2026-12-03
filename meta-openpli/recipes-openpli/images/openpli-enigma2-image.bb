@@ -31,7 +31,7 @@ ENIGMA2_PLUGINS += " \
 	enigma2-plugin-extensions-commandcenter \
 	enigma2-plugin-extensions-tvgarden \
 	enigma2-plugin-extensions-epgimport-99 \
-	enigma2-plugin-extensions-xcforever \
+	enigma2-plugin-extensions-xcdiamond \
 	enigma2-plugin-extensions-linuxsatpanel \
 	enigma2-plugin-extensions-tvmanager \
 	enigma2-plugin-oaweatherpli \
