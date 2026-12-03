@@ -13,3 +13,4 @@ bblayers.conf
 bitbake-cookerdaemon.log
 Zone.Identifier
 Zone.Identifier
+*:Zone.Identifier
