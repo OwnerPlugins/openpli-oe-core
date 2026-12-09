@@ -41,21 +41,17 @@ fi
 
 # Se l'argomento è "compare", esegue solo il confronto modelli ed esce
 if [ "$1" = "compare" ]; then
-    # Crea lista modelli supportati dal codice
-    find meta-* -name "*.conf" -path "*/conf/machine/*" -exec basename {} .conf \; | sort > /tmp/current.txt
+    # Crea lista modelli supportati dal codice OpenPLi
+    find meta-* -name "*.conf" -path "*/conf/machine/*" -exec basename {} .conf \; | sort -u > /tmp/current.txt
 
-    # Estrai TUTTI i modelli da build_all_models.sh (in modo affidabile)
-    source build_all_models.sh 2>/dev/null
-    for array in ${!MODELS_*}; do
-        eval "values=(\"\${$array[@]}\")"
-        printf '%s\n' "${values[@]}"
-    done | sort -u > /tmp/miei.txt
+    # Estrai TUTTI i modelli da build_all_models.sh in modo sicuro
+    grep 'MODELS_' build_all_models.sh | grep -oP '(?<=")[^"]+(?=")' | sort -u > /tmp/miei.txt
 
     # Confronto
-    echo "❌ DA RIMUOVERE (modelli nel tuo script ma non supportati):"
-    comm -13 /tmp/current.txt /tmp/miei.txt
-    echo -e "\n✅ DA AGGIUNGERE (modelli supportati ma non nel tuo script):"
-    comm -23 /tmp/current.txt /tmp/miei.txt
+    echo "❌ DA RIMUOVERE (modelli nel tuo script ma non supportati da OpenPLi):"
+    comm -23 /tmp/miei.txt /tmp/current.txt
+    echo -e "\n✅ DA AGGIUNGERE (modelli supportati da OpenPLi ma non nel tuo script):"
+    comm -13 /tmp/miei.txt /tmp/current.txt
     exit 0
 fi
 
@@ -154,13 +150,12 @@ declare -A MODELS_Qviart=([0]="dual" [1]="lunix" [2]="lunix3-4k" [3]="lunix4k")
 declare -A MODELS_Sab=([0]="alphatriplehd")
 declare -A MODELS_Spycat=([0]="spycatmini" [1]="spycat" [2]="spycatminiplus")
 declare -A MODELS_Uclan=([0]="ustym4kpro" [1]="ustym4ks2ottx")
-declare -A MODELS_Vuplus=([0]="vuduo" [1]="vuduo2" [2]="vuduo4k" [3]="vuduo4kse" [4]="vusolo" [5]="vusolo2" [6]="vusolo4k" [7]="vusolose" [8]="vuultimo" [9]="vuultimo4k" [10]="vuuno" [11]="vuuno4k" [12]="vuuno4kse" [13]="vuzero" [14]="vuzero4k")
+declare -A MODELS_Vuplus=([0]="vuduo" [1]="vuduo2" [2]="vuduo4k" [3]="vuduo4kse" [4]="vusolo" [5]="vusolo2" [6]="vusolo4k" [7]="vusolose" [8]="vuultimo" [9]="vuultimo4k" [10]="vuuno" [11]="vuuno4k" [12]="vuuno4kse" [13]="vuzero" [14]="vuzero4k" [15]="vuduo4klite")
 declare -A MODELS_Xp=([0]="xp1000")
 declare -A MODELS_Xpeedc=([0]="xpeedc")
 declare -A MODELS_Xsarius=([0]="fusionhd" [1]="fusionhdse" [2]="galaxy4k" [3]="purehd" [4]="purehdse" [5]="revo4k")
 declare -A MODELS_Xtrend=([0]="et4x00" [1]="et5x00" [2]="et6x00" [3]="et7x00" [4]="et9x00" [5]="et8000" [6]="et8500" [7]="et10000")
-declare -A MODELS_Zgemma=([0]="sh1" [1]="h3" [2]="h4" [3]="h5" [4]="h6" [5]="h7" [6]="h8" [7]="h9" [8]="h9combo" [9]="h9combose" [10]="h9se" [11]="h10" [13]="h11" [14]="h17" [15]="h17twin" [16]="hzero" [17]="i55" [18]="i55plus" [19]="i55se" [20]="lc")
-
+declare -A MODELS_Zgemma=([0]="sh1" [1]="h3" [2]="h4" [3]="h5" [4]="h6" [5]="h7" [6]="h8" [7]="h9" [8]="h9combo" [9]="h9combose" [10]="h9se" [11]="h10" [13]="h11" [14]="h17" [15]="h17twin" [16]="hzero" [17]="i55" [18]="i55plus" [19]="i55se" [20]="lc" [21]="h8se")
 
 # Build all models function
 function build_all_models {
