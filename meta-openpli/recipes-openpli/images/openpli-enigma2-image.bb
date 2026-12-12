@@ -28,6 +28,18 @@ WIFI_DRIVERS = " \
 WIFI_BSP_DRIVERS ?= " "
 
 ENIGMA2_PLUGINS += " \
+	enigma2-plugin-extensions-commandcenter \
+	enigma2-plugin-extensions-tvgarden \
+	enigma2-plugin-extensions-epgimport-99 \
+	enigma2-plugin-extensions-xcdiamond \
+	enigma2-plugin-extensions-linuxsatpanel \
+	enigma2-plugin-extensions-tvmanager \
+	enigma2-plugin-oaweatherpli \
+	enigma2-plugin-extensions-bitrate  \
+	python3-pillow \
+	python3-difflib \
+	enigma2-plugin-extensions-imdb \
+	\
 	enigma2-plugin-extensions-audiosync \
 	enigma2-plugin-extensions-autobackup \
 	enigma2-plugin-extensions-cutlisteditor \
@@ -36,7 +48,6 @@ ENIGMA2_PLUGINS += " \
 	enigma2-plugin-extensions-mediascanner \
 	enigma2-plugin-extensions-moviecut \
 	enigma2-plugin-extensions-openwebif \
-	enigma2-plugin-extensions-pictureplayer \
 	\
 	enigma2-plugin-systemplugins-fastscan \
 	enigma2-plugin-systemplugins-hotplug \
@@ -135,16 +146,16 @@ IMAGE_INSTALL += " \
 
 IMAGE_INSTALL:append:libc-glibc = " glibc-binary-localedata-en-gb"
 
-export IMAGE_BASENAME = "openpli"
+export IMAGE_BASENAME = "corvoboys"
 IMAGE_LINGUAS = ""
 IMAGE_FEATURES += "package-management"
 
 # Remove the mysterious var/lib/opkg/lists that appears to be the result
 # of the installer that populates the rootfs. I wanted to call this
 # rootfs:remove_opkg_leftovers but that fails to parse.
-removeopkgleftovers() {
-	rm -r ${IMAGE_ROOTFS}/var/lib/opkg/lists
-}
+# removeopkgleftovers() {
+#	rm -r ${IMAGE_ROOTFS}/var/lib/opkg/lists
+# }
 
 # Some features in image.bbclass we do NOT want, so override them
 # to be empty. We want to log in as root, but NOT via SSH. So we want
@@ -162,4 +173,4 @@ license_create_manifest() {
 
 ROOTFS_POSTPROCESS_COMMAND += "removeopkgleftovers; "
 
-export IMAGE_BASENAME = "openpli-enigma2"
+export IMAGE_BASENAME = "corvoboys-enigma2"

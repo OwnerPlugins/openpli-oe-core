@@ -4,6 +4,8 @@ MAINTAINER = "OpenPLi team <info@openpli.org>"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
+# [corvoboys] python3-six-native mantenuto (upstream wrynose l'ha tolto):
+# toglilo se il tuo fork enigma2pli non usa piu' six.
 DEPENDS = " \
 	avahi \
 	freetype \
@@ -12,6 +14,7 @@ DEPENDS = " \
 	libdreamdvd libdvbsi++ fribidi libmad libpng libsigc++-3 giflib libxml2 \
 	openssl libudfread \
 	python3-treq python3-twisted python3-wifi \
+	python3-six-native \
 	swig-native \
 	tuxtxt-enigma2 \
 	"
@@ -23,7 +26,7 @@ RCONFLICTS:${PN} = "enigma2-plugin-pli-softcamsetup enigma2-plugin-systemplugins
 RDEPENDS:${PN} = " \
 	alsa-conf \
 	enigma2-fonts \
-	enigma-info \	
+	enigma-info \
 	ethtool \
 	${PYTHON_RDEPS} \
 	"
@@ -33,7 +36,9 @@ RDEPENDS:${PN}:append:libc-glibc = " \
 	glibc-gconv-cp1250 \
 	"
 
+# [corvoboys] skin aglare mantenuta
 RRECOMMENDS:${PN} = " \
+	enigma2-plugin-skins-aglare \
 	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', 'enigma2-plugin-skins-pli-hd', '', d)} \
 	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', '', 'enigma2-plugin-skins-e2darkos', d)} \
 	hotplug-e2-helper \
@@ -113,13 +118,18 @@ inherit gitpkgv setuptools3 python3targetconfig
 PV = "${PYTHON_BASEVERSION}+git"
 PKGV = "${PYTHON_BASEVERSION}+git${GITPKGV}"
 
-ENIGMA2_BRANCH ?= "wrynose"
+# [corvoboys] fork e branch propri
+ENIGMA2_BRANCH ?= "corvoboys-wrynose"
 
 # make the origin overridable from OE config, for local mirroring
-SRC_ORIGIN ?= "git://github.com/OpenPLi/enigma2.git;protocol=https"
+SRC_ORIGIN ?= "git://github.com/OwnerPlugins/enigma2pli.git;protocol=https"
 SRC_URI := " ${SRC_ORIGIN};branch=${ENIGMA2_BRANCH}"
+# SRC_ORIGIN ?= "git://github.com/OpenPLi/enigma2.git;protocol=https"
 
 LDFLAGS:prepend = " -lxml2 "
+
+# [wrynose] rimosso S = "${WORKDIR}/git" come upstream: in wrynose i sorgenti
+# vengono scompattati in UNPACKDIR e il default di S e' gia' corretto.
 
 PACKAGES += "${PN}-meta ${PN}-build-dependencies enigma2-fonts"
 
