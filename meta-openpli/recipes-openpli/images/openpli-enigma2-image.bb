@@ -39,7 +39,6 @@ ENIGMA2_PLUGINS += " \
 	python3-pillow \
 	python3-difflib \
 	enigma2-plugin-extensions-imdb \
-
 	\
 	enigma2-plugin-extensions-audiosync \
 	enigma2-plugin-extensions-autobackup \
