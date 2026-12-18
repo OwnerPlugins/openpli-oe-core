@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/Belfagor2005/BackupSuite.git;protocol=https;branch=m
 PV = "git"
 PKGV = "${GITPKGVTAG}"
 
-inherit gittag gettext python3-compileall
+inherit allarch gittag gettext python3-compileall
 
 RDEPENDS:${PN} = " \
     bzip2 \

@@ -7,13 +7,14 @@ COMPATIBLE_MACHINE = "^(lunix3-4k|lunix4k)$"
 inherit autotools-brokensep pkgconfig gitpkgv
 
 SRCREV = "${AUTOREV}"
-PV = "git${SRCPV}"
+PV = "git"
 PKGV = "git${GITPKGV}"
 PR = "r0"
 
 DEPENDS = "libdvbsi++"
 
-SRC_URI = "git://github.com/oe-alliance/dumpait-legacy.git;protocol=https;branch=master"
+SRC_URI = "git://github.com/oe-alliance/dumpait-legacy.git;protocol=https;branch=master \
+            file://scanner-add-file-mode.patch"
 
 DESTDIR = "enigma2/python/Plugins/Extensions/HbbTV"
 
