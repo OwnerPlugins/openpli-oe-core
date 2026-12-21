@@ -4,16 +4,16 @@ LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=1ebbd3e34237af26da5dc08a4e440464"
 HOMEPAGE = "https://github.com/OpenCockpit/RakutenTV"
 
-RDEPENDS:${PN} = "python3-multiprocessing python3-requests python3-zoneinfo"
+RDEPENDS:${PN} = "enigma2-plugin-extensions-componentscockpit python3-multiprocessing python3-requests python3-zoneinfo"
 
 inherit gitpkgv allarch gettext python3-compileall
 
 DEPENDS = "gettext-native"
 
-PV = "0.11.5"
-PKGV = "0.11.5+git${GITPKGV}"
+PV = "1.0.1"
+PKGV = "1.0.1+git${GITPKGV}"
 
-SRC_URI = "git://github.com/OpenCockpit/RakutenTVCockpit.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/pr2git/RakutenTVCockpit.git;protocol=https;branch=openpli"
 
 do_install:append() {
 	install -d ${D}${pluginpath}
@@ -25,11 +25,12 @@ do_install:append() {
 			filename=${po##*/}
 			## remove everything after and including the "."
 			cc=${filename%%.*}
-			folder=${S}${pluginpath}/locale/${cc}/LC_MESSAGES
+			folder=${D}${pluginpath}/locale/${cc}/LC_MESSAGES
 			mkdir -p ${folder}
 			msgfmt -o ${folder}/${pluginname}.mo ${po}
 		done
 	fi
+	rm -rf ${D}/${pluginpath}/data
 }
 
 pluginname = "RakutenTVCockpit"
