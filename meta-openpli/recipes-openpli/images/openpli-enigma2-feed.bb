@@ -87,6 +87,7 @@ OPTIONAL_PACKAGES += " \
 	gstplayer \
 	hddtemp \
 	hdparm \
+	hlsdl \
 	htop \
 	inadyn-mt \
 	inetutils \
@@ -217,6 +218,7 @@ OPTIONAL_ENIGMA2_PACKAGES = " \
 	enigma2-plugin-extensions-openmultiboot \
 	enigma2-plugin-extensions-opkg-tools \
 	enigma2-plugin-extensions-plutotv \
+	enigma2-plugin-extensions-plutotvcockpit \
 	enigma2-plugin-extensions-rakutentvcockpit \
 	enigma2-plugin-extensions-refreshbouquet \
 	enigma2-plugin-extensions-samsungtvcockpit \
